@@ -140,24 +140,24 @@
     var lab = rgbToLab(rgb.r, rgb.g, rgb.b);
     var chroma = Math.sqrt(lab.a * lab.a + lab.b * lab.b);
     var warmthRaw = lab.b - 0.55 * lab.a;
-    var lightScore = clamp((lab.L - 60) / 14, 0, 1);
-    var warmScore = clamp((warmthRaw - 5) / 10, 0, 1);
-    var chromaScore = clamp((chroma - 14) / 11, 0, 1);
 
-    var warm = warmScore >= 0.5;
-    var light = lightScore >= 0.5;
+    /* thresholds calibrated against photo skin in Lab: warm skin sits at b* 22~31,
+       cool skin at b* 5~13; L* 65 splits light from deep */
+    var warm = warmthRaw >= 12;
+    var light = lab.L >= 65;
     var season = warm ? (light ? "spring" : "autumn") : (light ? "summer" : "winter");
     var family;
-    if (season === "spring") { family = chromaScore >= 0.45 ? "bright" : "light"; }
-    else if (season === "summer") { family = chromaScore <= 0.45 ? "mute" : "light"; }
-    else if (season === "autumn") { family = lightScore < 0.22 ? "deep" : "mute"; }
-    else { family = chromaScore >= 0.5 ? "bright" : "deep"; }
+    if (season === "spring") { family = chroma >= 24 ? "bright" : "light"; }
+    else if (season === "summer") { family = lab.L >= 76 ? "light" : "mute"; }
+    else if (season === "autumn") { family = lab.L <= 60 ? "deep" : "mute"; }
+    else { family = chroma >= 20 ? "bright" : "deep"; }
 
     var id = season + "_" + family;
-    if (!TONES[id]) { id = season + "_light"; }
+    if (!TONES[id]) { id = season + "_" + (TONES[season + "_light"] ? "light" : "bright"); }
     if (!TONES[id]) { id = "summer_mute"; }
 
     var conf = Math.round(clamp(58 + Math.min(count, 200) / 12 + (1 - Math.min(dev, 22) / 22) * 22, 55, 96));
+    var warmIndex = Math.round(clamp(50 + (warmthRaw - 12) * 3.5, 2, 98));
 
     return {
       tone: id,
@@ -165,9 +165,10 @@
       lab: lab,
       chroma: chroma,
       warmthRaw: warmthRaw,
-      lightScore: lightScore,
-      warmScore: warmScore,
-      chromaScore: chromaScore,
+      warmIndex: warmIndex,
+      lightScore: clamp((lab.L - 45) / 40, 0, 1),
+      warmScore: warmIndex / 100,
+      chromaScore: clamp((chroma - 10) / 20, 0, 1),
       confidence: conf
     };
   }
@@ -407,11 +408,11 @@
     host.classList.remove("hidden");
     var m = state.metrics;
     var lightPct = Math.round(clamp((m.lab.L - 45) / 40, 0, 1) * 100);
-    var warmPct = Math.round(m.warmScore * 100);
+    var warmPct = Math.round(m.warmIndex);
     var chromaPct = Math.round(clamp(m.chroma / 34, 0, 1) * 100);
     host.innerHTML =
       '<div class="metric"><span class="l">' + esc(t("res_lightness")) + '</span><div class="bar"><i style="width:' + lightPct + '%"></i></div><b>' + Math.round(m.lab.L) + "</b></div>" +
-      '<div class="metric wc"><span class="l">' + esc(t("res_warmth")) + '</span><div class="bar"><i style="margin-left:' + warmPct + '%"></i></div><b>' + (warmPct >= 50 ? esc(t("res_warm")) : esc(t("res_cool"))) + "</b></div>" +
+      '<div class="metric wc"><span class="l">' + esc(t("res_warmth")) + '</span><div class="bar"><i style="margin-left:' + warmPct + '%"></i></div><b>' + (m.warmIndex >= 50 ? esc(t("res_warm")) : esc(t("res_cool"))) + "</b></div>" +
       '<div class="metric"><span class="l">' + esc(t("res_clarity")) + '</span><div class="bar"><i style="width:' + chromaPct + '%"></i></div><b>' + Math.round(m.chroma) + "</b></div>";
   }
 
@@ -458,7 +459,7 @@
     var items = [];
     if (m) {
       items.push(t(m.lightScore >= 0.5 ? "why_light_hi" : "why_light_lo", { v: Math.round(m.lab.L) }));
-      items.push(t(m.warmScore >= 0.5 ? "why_warm" : "why_cool", { v: Math.round(m.warmScore * 100) }));
+      items.push(t(m.warmScore >= 0.5 ? "why_warm" : "why_cool", { v: m.warmIndex }));
       items.push(t(m.chromaScore >= 0.5 ? "why_chroma_hi" : "why_chroma_lo", { v: Math.round(m.chroma) }));
     } else {
       items.push(t("why_sample_1"));
