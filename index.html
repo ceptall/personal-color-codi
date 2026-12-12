@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko" data-title-key="html_title">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>내 퍼스널 컬러 &amp; 유행 코디 | 사진 한 장으로 30초 진단</title>
+  <meta name="description" content="사진 한 장으로 피부톤을 분석해 봄·여름·가을·겨울 퍼스널 컬러를 찾고, 지금 유행하는 코디 3세트와 쿠팡 구매 링크까지 받아보세요. 사진은 서버로 전송되지 않습니다." />
+  <meta name="theme-color" content="#f5f7fb" />
+  <link rel="canonical" href="https://ceptall.github.io/personal-color-codi/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="내 퍼스널 컬러 &amp; 유행 코디 | 사진 한 장으로 30초 진단" />
+  <meta property="og:description" content="사진을 올리면 피부톤을 분석해 퍼스널 컬러를 찾고, 유행 코디 3세트를 코디해 드려요." />
+  <meta property="og:image" content="https://ceptall.github.io/personal-color-codi/images/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://ceptall.github.io/personal-color-codi/" />
+  <meta property="og:site_name" content="퍼스널 컬러 &amp; 코디" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="내 퍼스널 컬러 &amp; 유행 코디" />
+  <meta name="twitter:description" content="사진 한 장으로 30초 퍼스널 컬러 진단 + 유행 코디 3세트" />
+  <meta name="twitter:image" content="https://ceptall.github.io/personal-color-codi/images/og.png" />
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css?v=1" />
+
+  <!-- ceptall embed: report content height to the parent page so the iframe fits (no inner scroll) -->
+  <script>
+  (function () {
+    if (window.parent === window) { return; }
+    document.documentElement.className += ' ceptall-embed';
+    var lastH = 0;
+    var armed = document.readyState === 'complete';
+    function measure() {
+      if (!armed) { return; }
+      if (!document.body) { return; }
+      var b = document.body;
+      var h = Math.max(b.scrollHeight, b.offsetHeight);
+      h = Math.ceil(h);
+      if (h < 1) { return; }
+      if (h > 40000) { h = 40000; }
+      if (Math.abs(h - lastH) < 2) { return; }
+      lastH = h;
+      try { window.parent.postMessage({ type: 'ceptall-resize', height: h }, '*'); } catch (err) {}
+    }
+    window.ceptallSyncHeight = measure;
+    function boot() {
+      window.addEventListener('load', function () { armed = true; measure(); });
+      setTimeout(function () { armed = true; measure(); }, 1500);
+      window.addEventListener('resize', measure);
+      window.addEventListener('orientationchange', measure);
+      if (document.fonts && document.fonts.ready) { document.fonts.ready.then(measure).catch(function () {}); }
+      if (window.ResizeObserver) { new ResizeObserver(measure).observe(document.body); }
+      var delays = [80, 300, 800, 1600, 3000];
+      for (var i = 0; i < delays.length; i++) { setTimeout(measure, delays[i]); }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+  })();
+  </script>
+</head>
+<body>
+  <main class="app">
+    <header class="brand">
+      <span class="brand-mark"><span class="dot" aria-hidden="true">🎨</span><span data-i18n="brand">퍼스널 컬러 &amp; 코디</span></span>
+      <div class="brand-right">
+        <span class="brand-sub" data-i18n="brand_sub">COLOR &amp; OOTD</span>
+        <div class="lang-slot" id="lang-slot"></div>
+      </div>
+    </header>
+
+    <!-- ========== intro ========== -->
+    <section id="screen-intro" class="screen">
+      <span class="pill" data-i18n="pill">📷 사진 한 장 · 30초 진단</span>
+      <h1 data-i18n-html="hero_h1">내 얼굴에 맞는 색,<br /><em>사진 한 장</em>이면 돼요</h1>
+      <p class="lead" data-i18n="lead">사진을 올리면 피부톤을 분석해 봄·여름·가을·겨울 퍼스널 컬러를 찾아드려요.</p>
+
+      <div class="upload-card">
+        <label class="upload-zone" id="drop-zone" for="file-input">
+          <span class="up-ico" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><rect x="3" y="15" width="18" height="6" rx="2"/></svg>
+          </span>
+          <b data-i18n="cta_upload">사진 올려서 진단하기</b>
+          <i data-i18n="cta_upload_hint">JPG·PNG · 정면 얼굴 사진이 가장 정확해요</i>
+          <input id="file-input" type="file" accept="image/*" />
+        </label>
+        <p class="privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy_note">사진은 서버로 전송되지 않고 이 브라우저 안에서만 분석돼요.</span></p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b data-i18n="stat1_num">30초</b><span data-i18n="stat1">진단 시간</span></div>
+        <div class="stat"><b data-i18n="stat2_num">8가지</b><span data-i18n="stat2">세부 톤</span></div>
+        <div class="stat"><b data-i18n="stat3_num">3세트</b><span data-i18n="stat3">유행 코디</span></div>
+      </div>
+
+      <div class="sample-block">
+        <div class="strip-title" data-i18n="sample_title">사진 없이 먼저 체험하기</div>
+        <p class="note" data-i18n="sample_hint">내 톤을 이미 알고 있다면 눌러서 바로 코디를 보세요.</p>
+        <div class="sample-grid" id="sample-grid"></div>
+      </div>
+
+      <section class="how">
+        <h2 data-i18n="how_title">이렇게 진단해요</h2>
+        <ol>
+          <li><span>1</span><p data-i18n="how_1">얼굴 중앙의 피부 픽셀만 골라 평균 색을 계산해요.</p></li>
+          <li><span>2</span><p data-i18n="how_2">밝기·웜/쿨·채도를 3개 축으로 나눠 4계절 8톤으로 나눠요.</p></li>
+          <li><span>3</span><p data-i18n="how_3">같은 조명에서 찍은 정면 사진일수록 정확해요.</p></li>
+        </ol>
+      </section>
+
+      <p class="foot-note" data-i18n="foot_note">퍼스널 컬러 진단은 참고용 결과예요.</p>
+    </section>
+
+    <!-- ========== loading ========== -->
+    <section id="screen-loading" class="screen hidden">
+      <div class="loader" aria-hidden="true"><span></span><span></span><span></span></div>
+      <b data-i18n="analyzing">사진 분석 중…</b>
+      <i data-i18n="analyzing_sub">얼굴 영역의 피부색을 계산하고 있어요</i>
+    </section>
+
+    <!-- ========== result ========== -->
+    <section id="screen-result" class="screen hidden">
+      <div class="res-head">
+        <div class="res-kicker" data-i18n="res_kicker">YOUR PERSONAL COLOR</div>
+        <h2 id="tone-name">—</h2>
+        <p id="tone-tag"></p>
+        <div class="conf hidden" id="confidence"></div>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="stage-drape" id="stage-drape"></div>
+        <div class="stage-photo" id="stage-photo"></div>
+        <svg class="stage-shirt" viewBox="0 0 200 130" aria-hidden="true">
+          <path id="shirt-path" d="M62 6 L78 2 Q100 14 122 2 L138 6 L176 32 L160 58 L146 50 L146 128 L54 128 L54 50 L40 58 L24 32 Z"></path>
+        </svg>
+        <span class="stage-badge" id="stage-badge"></span>
+      </div>
+
+      <div class="swatches" id="swatches"></div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+
+      <div class="metrics hidden" id="metrics"></div>
+
+      <div class="tone-switch">
+        <h3 data-i18n="res_switch_tone">다른 톤으로 비교하기</h3>
+        <p class="note" data-i18n="res_switch_hint">옆 톤을 눌러 드레이핑과 코디를 비교해 보세요.</p>
+        <div class="tone-chips" id="tone-chips"></div>
+      </div>
+
+      <section class="block">
+        <h3 data-i18n="palette_best">베스트 컬러 6</h3>
+        <div class="pal-grid" id="pal-best"></div>
+      </section>
+      <section class="block">
+        <h3 data-i18n="palette_worst">피하면 좋은 컬러 3</h3>
+        <div class="pal-grid" id="pal-worst"></div>
+      </section>
+      <section class="block">
+        <h3 data-i18n="why_title">왜 이 톤일까</h3>
+        <ul class="why" id="why"></ul>
+      </section>
+      <section class="block">
+        <h3 data-i18n="tip_title">헤어 · 메이크업 · 액세서리</h3>
+        <div class="tips" id="tips"></div>
+      </section>
+
+      <section class="block">
+        <h3 data-i18n="outfit_title">지금 유행하는 코디 3세트</h3>
+        <p class="note" data-i18n="outfit_hint">색을 누르면 위 드레이핑에 바로 적용돼요.</p>
+        <div class="outfits" id="outfits"></div>
+      </section>
+
+      <p class="disclosure" data-i18n="disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="save-btn" type="button" data-i18n="save_btn">결과 이미지 저장</button>
+        <button class="btn" id="share-btn" type="button" data-i18n="share_btn">결과 공유</button>
+        <button class="btn btn-ghost" id="again-btn" type="button" data-i18n="res_change_photo">다른 사진으로 다시 진단</button>
+      </div>
+
+      <!-- ===== ceptall 30일 올패스 · 유료 앱 3종 교차 유입 ===== -->
+      <style>
+        .cept-pass { margin: 26px 0 2px; padding: 17px 16px 15px; border-radius: 22px; background: #ffffff; border: 1px solid rgba(37, 99, 235, 0.13); box-shadow: 0 22px 46px -36px rgba(28, 40, 70, 0.6); color: #1a2230; text-align: left; letter-spacing: -0.01em; font-family: inherit; }
+        .cept-pass-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+        .cept-pass-badge { display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; border-radius: 999px; background: linear-gradient(135deg, #c9962f 0%, #edc36a 100%); color: #fff; font-size: 10.5px; font-weight: 800; line-height: 1.2; box-shadow: 0 8px 18px -12px rgba(178, 132, 32, 0.85); }
+        .cept-pass-badge span { color: #fff; }
+        .cept-pass-meta { font-size: 10.5px; font-weight: 700; color: #8b93a3; }
+        .cept-pass-title { margin: 0 0 6px; font-size: 15px; font-weight: 800; line-height: 1.4; color: #17202e; }
+        .cept-pass-desc { margin: 0 0 12px; font-size: 12.5px; line-height: 1.62; color: #5c6577; }
+        .cept-pass-desc b { color: #1d4ed8; font-weight: 800; }
+        .cept-pass-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+        .cept-pass-app { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px; padding: 8px 5px; border-radius: 13px; background: #f5f7fb; border: 1px solid rgba(37, 99, 235, 0.16); color: #1d4ed8; text-decoration: none; text-align: center; font-weight: 800; line-height: 1.3; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+        .cept-pass-app i { font-style: normal; font-size: 15px; line-height: 1; }
+        .cept-pass-app b { font-size: 11px; font-weight: 800; letter-spacing: -0.01em; word-break: keep-all; }
+        .cept-pass-app:hover { box-shadow: 0 10px 20px -16px rgba(37, 99, 235, 0.6); }
+        .cept-pass-app:active { transform: scale(0.97); }
+        .cept-pass-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(28, 40, 70, 0.14); }
+        .cept-pass-price { font-size: 10.5px; font-weight: 700; color: #6b7486; }
+        .cept-pass-price b { font-size: 13px; font-weight: 900; color: #17202e; letter-spacing: -0.02em; }
+        .cept-pass-blog { font-size: 10.5px; font-weight: 800; color: #1d4ed8; text-decoration: none; white-space: nowrap; }
+        @media (max-width: 360px) { .cept-pass { padding: 15px 13px 13px; border-radius: 18px; } .cept-pass-app b { font-size: 10px; } }
+      </style>
+      <section class="cept-pass" aria-label="ceptall 30일 올패스" data-i18n-attr="aria-label:pass_badge">
+        <div class="cept-pass-head">
+          <span class="cept-pass-badge">&#10022; <span data-i18n="pass_badge">ceptall 30일 올패스</span></span>
+          <span class="cept-pass-meta" data-i18n="pass_meta">30일 · 3개 앱</span>
+        </div>
+        <h3 class="cept-pass-title" data-i18n="pass_title">컬러 찾았으니, 나에 대한 리포트도</h3>
+        <p class="cept-pass-desc" data-i18n-html="pass_desc">한 번 결제로 <b>MBTI · 이상형 도감 · 타로&amp;사주</b> 심화 리포트가 30일 동안 모두 열려요.</p>
+        <div class="cept-pass-grid">
+          <a class="cept-pass-app" href="https://ceptall.co.kr/mbti/" target="_top" rel="noopener"><i aria-hidden="true">&#129504;</i><b data-i18n="pass_app_mbti">MBTI 심화</b></a>
+          <a class="cept-pass-app" href="https://ceptall.co.kr/ideal-type/" target="_top" rel="noopener"><i aria-hidden="true">&#128152;</i><b data-i18n="pass_app_ideal">이상형 도감</b></a>
+          <a class="cept-pass-app" href="https://ceptall.co.kr/tarot-saju/" target="_top" rel="noopener"><i aria-hidden="true">&#128302;</i><b data-i18n="pass_app_tarot">타로 &amp; 사주</b></a>
+        </div>
+        <div class="cept-pass-foot">
+          <span class="cept-pass-price" data-i18n-html="pass_price"><b>$2.99</b> 한 번 결제 · 30일</span>
+          <a class="cept-pass-blog" href="https://ceptall.co.kr/blog/" target="_top" rel="noopener" data-i18n="pass_blog">인기 글 보기 →</a>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===== ceptall cross-link footer ===== -->
+    <style>
+      .cept-foot { margin: 30px 0 6px; padding: 20px 18px 22px; border-radius: 22px; background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%); border: 1px solid rgba(30, 35, 45, 0.09); box-shadow: 0 20px 44px -34px rgba(40, 50, 70, 0.5); color: #222933; text-align: left; font-family: inherit; letter-spacing: -0.01em; }
+      .cept-brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: inherit; }
+      .cept-logo { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, #2563eb, #7aa2ff); color: #fff; font-size: 15px; font-weight: 800; line-height: 1; }
+      .cept-brand-txt b { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.25; }
+      .cept-brand-txt i { display: block; font-style: normal; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #8b93a3; margin-top: 1px; }
+      .cept-line { margin: 12px 0 14px; font-size: 12px; line-height: 1.65; color: #626b7d; }
+      .cept-cta { display: flex; flex-wrap: wrap; gap: 8px; }
+      .cept-btn { flex: 1 1 132px; display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(30, 35, 45, 0.12); background: #fff; color: #333c4c; font-size: 12px; font-weight: 700; text-decoration: none; }
+      .cept-btn.is-primary { background: #1f2a44; border-color: #1f2a44; color: #fff; }
+      .cept-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(30, 35, 45, 0.14); }
+      .cept-chips a { display: inline-flex; align-items: center; gap: 4px; padding: 7px 10px; border-radius: 999px; background: #eef2f9; color: #414c60; font-size: 11.5px; font-weight: 600; text-decoration: none; }
+      .cept-foot a:active { transform: scale(0.98); }
+      @media (max-width: 380px) { .cept-foot { padding: 18px 14px 20px; border-radius: 18px; } .cept-btn { flex: 1 1 100%; } }
+    </style>
+    <section class="cept-foot" aria-label="ceptall 다른 콘텐츠">
+      <a class="cept-brand" href="https://ceptall.co.kr/" target="_top" rel="noopener">
+        <span class="cept-logo" aria-hidden="true">C</span>
+        <span class="cept-brand-txt"><b>ceptall</b><i>Concept all · ceptall.co.kr</i></span>
+      </a>
+      <p class="cept-line" data-i18n="cept_line">오늘의 컬러부터 한 끼 메뉴, 운세와 심리 테스트까지. ceptall.co.kr에서 이어서 즐겨보세요.</p>
+      <div class="cept-cta">
+        <a class="cept-btn is-primary" href="https://ceptall.co.kr/" target="_top" rel="noopener" data-i18n="cept_home">ceptall 홈 바로가기</a>
+        <a class="cept-btn" href="https://ceptall.co.kr/coupangbest/" target="_top" rel="noopener" data-i18n="cept_deal">오늘의 쿠팡 특가·베스트</a>
+      </div>
+      <nav class="cept-chips" aria-label="다른 테스트·운세·게임">
+        <a href="https://ceptall.co.kr/mbti/" target="_top" rel="noopener" data-i18n="chip_mbti">🧠 MBTI 테스트</a>
+        <a href="https://ceptall.co.kr/ideal-type/" target="_top" rel="noopener" data-i18n="chip_ideal">💘 이상형 도감</a>
+        <a href="https://ceptall.co.kr/tarot-saju/" target="_top" rel="noopener" data-i18n="chip_tarot">🔮 타로·사주</a>
+        <a href="https://ceptall.co.kr/time-sense/" target="_top" rel="noopener" data-i18n="chip_time">⏱ 시간 감각 게임</a>
+        <a href="https://ceptall.co.kr/what-to-eat/" target="_top" rel="noopener" data-i18n="chip_food">🍚 오늘 뭐 먹지?</a>
+      </nav>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="card-canvas" width="900" height="1200" class="offscreen"></canvas>
+
+  <script src="assets/i18n.js?v=1"></script>
+  <script src="assets/lang.js?v=1"></script>
+  <script src="assets/data.js?v=1"></script>
+  <script src="assets/app.js?v=1"></script>
+</body>
+</html>
