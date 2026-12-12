@@ -688,7 +688,7 @@
 
   /* ---------------- boot ---------------- */
   function boot() {
-    LANG = I18N.init({ mount: "#lang-slot" });
+    LANG = I18N.init({ mount: "#lang-slot" }) || "ko";
     renderSamples();
 
     I18N.onChange(function (lang) {
