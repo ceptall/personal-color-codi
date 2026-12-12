@@ -492,7 +492,7 @@
         var cat = nm(slot);
         var cname = nm(color);
         var kw = slot.c ? slot.kw : color.n.ko + " " + slot.kw;
-        var itemName = cat.toLowerCase().indexOf(cname.toLowerCase()) !== -1 ? cat : cname + " " + cat;
+        var itemName = slot.c ? cat : t("item_name", { c: cname, cat: cat });
         return '<div class="item">' +
           '<button type="button" class="chip" data-color="' + colorId + '" style="background:' + color.hex + '" aria-label="' + esc(nm(color)) + '"></button>' +
           '<span class="txt"><b>' + esc(itemName) + "</b></span>" +
@@ -593,7 +593,10 @@
     ctx.fillText(nm(theme), 70, H - 210);
     ctx.fillStyle = "#626b7d";
     ctx.font = "500 20px " + FONT;
-    var line = theme.slots.map(function (s, k) { return nm(COLORS[tone.best[k]]) + " " + nm(s); }).join(" · ");
+    var line = theme.slots.map(function (sl, k) {
+      var cid = sl.c || tone.best[k];
+      return sl.c ? nm(sl) : t("item_name", { c: nm(COLORS[cid]), cat: nm(sl) });
+    }).join(" · ");
     wrapText(ctx, line, 70, H - 176, W - 140, 30);
 
     ctx.fillStyle = "#17202e";
