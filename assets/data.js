@@ -148,9 +148,9 @@ window.PC_THEMES = {
       zh: "牛仔最容易暴露色调差异：深蓝和浅蓝哪个更提气色，比一比就知道。"
     },
     slots: [
-      { n: { ko: "데님 재킷", en: "Denim jacket", ja: "デニムジャケット", es: "Chaqueta vaquera", zh: "牛仔外套" }, kw: "데님 자켓" },
-      { n: { ko: "화이트 티셔츠", en: "White tee", ja: "白Tシャツ", es: "Camiseta blanca", zh: "白色T恤" }, kw: "화이트 티셔츠" },
-      { n: { ko: "스트레이트 진", en: "Straight jeans", ja: "ストレートデニム", es: "Vaqueros rectos", zh: "直筒牛仔裤" }, kw: "스트레이트 데님" },
+      { n: { ko: "데님 재킷", en: "Denim jacket", ja: "デニムジャケット", es: "Chaqueta vaquera", zh: "牛仔外套" }, kw: "데님 자켓", c: "denim" },
+      { n: { ko: "화이트 티셔츠", en: "White tee", ja: "白Tシャツ", es: "Camiseta blanca", zh: "白色T恤" }, kw: "화이트 티셔츠", c: "white" },
+      { n: { ko: "스트레이트 진", en: "Straight jeans", ja: "ストレートデニム", es: "Vaqueros rectos", zh: "直筒牛仔裤" }, kw: "스트레이트 데님", c: "denim" },
       { n: { ko: "크로스백", en: "Crossbody bag", ja: "ショルダーバッグ", es: "Bandolera", zh: "斜挎包" }, kw: "크로스백" }
     ]
   }
@@ -278,10 +278,10 @@ window.PC_TONES = {
 };
 
 window.PC_SEASONS = {
-  spring: { hex: "#F6A97A", n: { ko: "봄 웜톤", en: "Spring warm", ja: "スプリング（ウォーム）", es: "Primavera cálida", zh: "春季暖调" } },
-  summer: { hex: "#8FB4D9", n: { ko: "여름 쿨톤", en: "Summer cool", ja: "サマー（クール）", es: "Verano frío", zh: "夏季冷调" } },
-  autumn: { hex: "#C0803F", n: { ko: "가을 웜톤", en: "Autumn warm", ja: "オータム（ウォーム）", es: "Otoño cálido", zh: "秋季暖调" } },
-  winter: { hex: "#4B5B8F", n: { ko: "겨울 쿨톤", en: "Winter cool", ja: "ウィンター（クール）", es: "Invierno frío", zh: "冬季冷调" } }
+  spring: { hex: "#F6A97A", ink: "#B4551B", n: { ko: "봄 웜톤", en: "Spring warm", ja: "スプリング（ウォーム）", es: "Primavera cálida", zh: "春季暖调" } },
+  summer: { hex: "#8FB4D9", ink: "#2F5F8C", n: { ko: "여름 쿨톤", en: "Summer cool", ja: "サマー（クール）", es: "Verano frío", zh: "夏季冷调" } },
+  autumn: { hex: "#C0803F", ink: "#8A4B17", n: { ko: "가을 웜톤", en: "Autumn warm", ja: "オータム（ウォーム）", es: "Otoño cálido", zh: "秋季暖调" } },
+  winter: { hex: "#4B5B8F", ink: "#28345C", n: { ko: "겨울 쿨톤", en: "Winter cool", ja: "ウィンター（クール）", es: "Invierno frío", zh: "冬季冷调" } }
 };
 
 /* Coupang Partners campaign id — used as `subid` so each slot's clicks are comparable */

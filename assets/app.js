@@ -333,6 +333,7 @@
     renderAll();
     var tone = TONES[toneId];
     document.documentElement.style.setProperty("--tone", SEASONS[tone.season].hex);
+    document.documentElement.style.setProperty("--tone-ink", SEASONS[tone.season].ink || SEASONS[tone.season].hex);
     setTimeout(function () { setDrape(state.color); }, 30);
     try {
       var p = new URLSearchParams(location.search);
@@ -353,7 +354,9 @@
     renderWhy();
     renderTips();
     renderOutfits();
-    document.documentElement.style.setProperty("--tone", SEASONS[TONES[state.tone].season].hex);
+    var se = SEASONS[TONES[state.tone].season];
+    document.documentElement.style.setProperty("--tone", se.hex);
+    document.documentElement.style.setProperty("--tone-ink", se.ink || se.hex);
     if (state.color) { setDrape(state.color); }
     if (window.ceptallSyncHeight) { window.ceptallSyncHeight(); }
     setTimeout(function () { if (window.ceptallSyncHeight) { window.ceptallSyncHeight(); } }, 200);
@@ -483,13 +486,13 @@
     host.innerHTML = tone.sets.map(function (themeId, si) {
       var theme = THEMES[themeId];
       var items = theme.slots.map(function (slot, i) {
-        var colorId = tone.best[i % tone.best.length];
+        var colorId = slot.c || tone.best[i % tone.best.length];
         var color = COLORS[colorId];
         var kw = color.n.ko + " " + slot.kw;
         return '<div class="item">' +
           '<button type="button" class="chip" data-color="' + colorId + '" style="background:' + color.hex + '" aria-label="' + esc(nm(color)) + '"></button>' +
           '<span class="txt"><b>' + esc(nm(color) + " " + nm(slot)) + "</b>" +
-          (LANG === "ko" ? "<i>" + esc(kw) + "</i>" : "") + "</span>" +
+          (LANG === "ko" && kw !== nm(color) + " " + nm(slot) ? "<i>" + esc(kw) + "</i>" : "") + "</span>" +
           '<a class="buy" href="' + coupangUrl(kw, state.tone, si + "_" + i) + '" target="_blank" rel="noopener noreferrer sponsored">' +
           esc(t("buy_btn")) +
           '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>' +
