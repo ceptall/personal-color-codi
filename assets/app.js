@@ -601,7 +601,9 @@
     ctx.fillText("ceptall.co.kr/personal-color", 70, H - 74);
     ctx.fillStyle = "#8b93a3";
     ctx.font = "500 17px " + FONT;
-    ctx.fillText("photo stays on your device · " + new Date().toISOString().slice(0, 10), 70, H - 44);
+    var d = new Date();
+    var stamp = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    ctx.fillText((state.photo ? "photo stays on your device · " : "") + stamp, 70, H - 44);
 
     return cv;
   }
@@ -717,6 +719,11 @@
     document.getElementById("share-btn").addEventListener("click", shareResult);
     document.getElementById("again-btn").addEventListener("click", function () {
       state.tone = null; state.photo = null; state.metrics = null; state.confidence = null; state.color = null;
+      try {
+        var q = new URLSearchParams(location.search);
+        q.delete("tone");
+        history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q.toString() : ""));
+      } catch (e) { /* ignore */ }
       show("#screen-intro");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
