@@ -489,11 +489,13 @@
       var items = theme.slots.map(function (slot, i) {
         var colorId = slot.c || tone.best[i % tone.best.length];
         var color = COLORS[colorId];
-        var kw = color.n.ko + " " + slot.kw;
+        var cat = nm(slot);
+        var cname = nm(color);
+        var kw = slot.c ? slot.kw : color.n.ko + " " + slot.kw;
+        var itemName = cat.toLowerCase().indexOf(cname.toLowerCase()) !== -1 ? cat : cname + " " + cat;
         return '<div class="item">' +
           '<button type="button" class="chip" data-color="' + colorId + '" style="background:' + color.hex + '" aria-label="' + esc(nm(color)) + '"></button>' +
-          '<span class="txt"><b>' + esc(nm(color) + " " + nm(slot)) + "</b>" +
-          (LANG === "ko" && kw !== nm(color) + " " + nm(slot) ? "<i>" + esc(kw) + "</i>" : "") + "</span>" +
+          '<span class="txt"><b>' + esc(itemName) + "</b></span>" +
           '<a class="buy" href="' + coupangUrl(kw, state.tone, si + "_" + i) + '" target="_blank" rel="noopener noreferrer sponsored">' +
           esc(t("buy_btn")) +
           '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>' +
