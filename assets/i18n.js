@@ -11,6 +11,30 @@ window.CeptallI18N = (function () {
   var LABEL = { ko: "🇰🇷 KO", en: "🇺🇸 EN", ja: "🇯🇵 JA", es: "🇪🇸 ES", zh: "🇨🇳 ZH" };
   var NATIVE = { ko: "한국어", en: "English", ja: "日本語", es: "Español", zh: "中文" };
 
+  /* ---------- 올패스 카드 링크: 현재 언어 + UTM 유지 ----------
+     결과 화면의 무료→유료 교차 유입 카드는 유료 앱 3종(/mbti/, /ideal-type/,
+     /tarot-saju/)으로 나간다. 언어를 그대로 넘겨 주지 않으면 EN/JA/ES/ZH로
+     무료 앱을 쓰던 방문자가 유료 앱의 기본 언어 화면을 만나 이탈한다.
+     그래서 apply()마다(초기 로드·셀렉트 전환) 현재 언어와 UTM을 다시 붙인다.
+     유료 앱은 ?lang= 파라미터를 읽고, ceptall.github.io 같은 오리진의
+     ceptall_lang 저장값도 함께 본다. */
+  var PASS_SRC = "personalcolor";
+  function syncPassLinks() {
+    var links = document.querySelectorAll(".cept-pass .cept-pass-app");
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      try {
+        var u = new URL(a.getAttribute("href"), "https://ceptall.co.kr/");
+        if (u.hostname !== "ceptall.co.kr") continue;
+        u.searchParams.set("utm_source", PASS_SRC);
+        u.searchParams.set("utm_medium", "result_card");
+        u.searchParams.set("utm_campaign", "allpass");
+        u.searchParams.set("lang", current);
+        a.setAttribute("href", u.toString());
+      } catch (e) { /* ignore */ }
+    }
+  }
+
   var dicts = {};
   var current = "ko";
   var listeners = [];
@@ -104,6 +128,7 @@ window.CeptallI18N = (function () {
     if (document.documentElement.getAttribute("data-title-key")) {
       document.title = t(document.documentElement.getAttribute("data-title-key"));
     }
+    syncPassLinks();
   }
 
   function syncUrl() {
