@@ -28,6 +28,20 @@
     source: "sample"
   };
 
+  /* ---------------- ceptall 분석: 앱 전환 이벤트 ---------------- */
+  function caTrack(kind, label) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: "ceptall-track",
+          target_type: kind,
+          target: "personal-color-codi",
+          label: String(label || "").slice(0, 80)
+        }, "https://ceptall.co.kr");
+      }
+    } catch (e) {}
+  }
+
   /* ---------------- color maths ---------------- */
   function hexToRgb(hex) {
     var h = hex.replace("#", "");
@@ -332,6 +346,10 @@
     state.color = TONES[toneId].best[1] || TONES[toneId].best[0];
     show("#screen-result");
     renderAll();
+    if (!state.trackedComplete) {
+      state.trackedComplete = true;
+      caTrack("app_complete", toneId + "/" + (source || state.source || ""));
+    }
     var tone = TONES[toneId];
     document.documentElement.style.setProperty("--tone", SEASONS[tone.season].hex);
     document.documentElement.style.setProperty("--tone-ink", SEASONS[tone.season].ink || SEASONS[tone.season].hex);
@@ -496,7 +514,7 @@
         return '<div class="item">' +
           '<button type="button" class="chip" data-color="' + colorId + '" style="background:' + color.hex + '" aria-label="' + esc(nm(color)) + '"></button>' +
           '<span class="txt"><b>' + esc(itemName) + "</b></span>" +
-          '<a class="buy" href="' + coupangUrl(kw, state.tone, si + "_" + i) + '" target="_blank" rel="noopener noreferrer sponsored">' +
+          '<a class="buy" data-track="' + state.tone + "_s" + (si + 1) + "i" + (i + 1) + '" href="' + coupangUrl(kw, state.tone, si + "_" + i) + '" target="_blank" rel="noopener noreferrer sponsored">' +
           esc(t("buy_btn")) +
           '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>' +
           "</div>";
@@ -507,6 +525,12 @@
         '<div class="items">' + items + "</div></article>";
     }).join("");
     var chips = host.querySelectorAll(".chip");
+    var buys = host.querySelectorAll("a.buy");
+    for (var b = 0; b < buys.length; b++) {
+      buys[b].addEventListener("click", function () {
+        caTrack("app_affiliate_click", this.getAttribute("data-track") || state.tone);
+      });
+    }
     for (var i = 0; i < chips.length; i++) {
       chips[i].addEventListener("click", function () {
         setDrape(this.getAttribute("data-color"));
